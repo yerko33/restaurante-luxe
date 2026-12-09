@@ -1,0 +1,6 @@
+{
+  "name": "Luxe Restaurante",
+  "description": "Sitio web interactivo de alta cocina para LUXE Restaurante. Menú gastronómico de autor, reservas de mesa dinámicas, ubicaciones y testimonios inmersivos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
