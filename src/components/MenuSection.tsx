@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef } from 'react';
 import { MenuItem } from '../types';
 import { MENU_ITEMS, HERO_IMAGE } from '../data/menu';
 import { Search, Wine, AlertCircle, ShieldAlert, X, ArrowRight } from 'lucide-react';
@@ -48,7 +48,18 @@ export default function MenuSection({
   homeMode = false,
   onOpenFullMenu,
 }: MenuSectionProps) {
+  const sectionRef = useRef<HTMLElement>(null);
   const [searchTerm, setSearchTerm] = useState('');
+
+  const scrollToSectionTop = () => {
+    if (!sectionRef.current) return;
+    const rect = sectionRef.current.getBoundingClientRect();
+    if (rect.top < 0) {
+      const navbarOffset = 88;
+      const targetY = window.scrollY + rect.top - navbarOffset;
+      window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+    }
+  };
   const [selectedDish, setSelectedDish] = useState<MenuItem | null>(null);
   const [homeTab, setHomeTab] = useState<'todos' | 'recomendado' | 'menu-del-dia'>('todos');
 
@@ -127,7 +138,7 @@ export default function MenuSection({
   }, [sommelierPref]);
 
   return (
-    <section id="menu-display-section" className="bg-[#131417] px-[5%] py-20 sm:py-24">
+    <section ref={sectionRef} id="menu-display-section" className="bg-[#131417] px-[5%] py-20 sm:py-24">
       <div className="max-w-[90rem] mx-auto">
         {/* Sticky 2-Column Eclipse Tabbed Menu (.food-tabs) */}
         <div className="grid grid-cols-1 lg:grid-cols-[0.48fr_1fr] gap-12 lg:gap-16 items-start">
@@ -147,7 +158,10 @@ export default function MenuSection({
                         <button
                           key={tab.id}
                           type="button"
-                          onClick={() => setHomeTab(tab.id)}
+                          onClick={() => {
+                            setHomeTab(tab.id);
+                            scrollToSectionTop();
+                          }}
                           className={`group flex items-end gap-2.5 py-2 text-left transition-colors cursor-pointer ${
                             isActive ? 'text-white' : 'text-[#9b9b9b] hover:text-white'
                           }`}
@@ -172,7 +186,10 @@ export default function MenuSection({
                         <button
                           key={tab.id}
                           type="button"
-                          onClick={() => setCategoryFilter(tab.id)}
+                          onClick={() => {
+                            setCategoryFilter(tab.id);
+                            scrollToSectionTop();
+                          }}
                           className={`group flex items-end gap-2.5 py-2 text-left transition-colors cursor-pointer ${
                             isActive ? 'text-white' : 'text-[#9b9b9b] hover:text-white'
                           }`}
