@@ -236,24 +236,42 @@ export default function EclipseHomeShowcase({
       <section className="border-y border-[#6a6a6a] bg-[#131417] overflow-hidden">
         <div className="animate-gallery-marquee">
           {[0, 1].map((copyIdx) =>
-            GALLERY_IMAGES.map((img, idx) => (
-              <button
-                key={`${copyIdx}-${idx}`}
-                type="button"
-                tabIndex={copyIdx === 1 ? -1 : undefined}
-                aria-hidden={copyIdx === 1 ? true : undefined}
-                onClick={() => onSelectGalleryDish(idx)}
-                aria-label={copyIdx === 0 ? `Ver fotografía gastronómica ${idx + 1}` : undefined}
-                className="w-[50vw] sm:w-[33.333vw] lg:w-[20vw] xl:w-[16.6667vw] shrink-0 aspect-square overflow-hidden relative group border-r border-[#6a6a6a]/40 cursor-pointer block"
-              >
-                <SafeImage
-                  src={img}
-                  alt={copyIdx === 0 ? `Galería LUXE ${idx + 1}` : ''}
-                  className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
-                  fallbackLabel="LUXE"
-                />
-              </button>
-            ))
+            GALLERY_IMAGES.map((img, idx) => {
+              const dishNames = [
+                'Wagyu A5 Parrillado',
+                'Tártaro de Atún Aleta Azul',
+                'Burrata de Búfala & Oro',
+                'Risotto de Trufa Negra',
+                'Salmón Glaseado',
+                'Magret de Canard',
+                'Volcán de Pistacho',
+                'Cóctel Esencia de Oro',
+              ];
+              const dishLabel = dishNames[idx] || `Plato LUXE ${idx + 1}`;
+              return (
+                <button
+                  key={`${copyIdx}-${idx}`}
+                  type="button"
+                  tabIndex={copyIdx === 1 ? -1 : undefined}
+                  aria-hidden={copyIdx === 1 ? true : undefined}
+                  onClick={() => onSelectGalleryDish(idx)}
+                  aria-label={copyIdx === 0 ? `Ver ${dishLabel} en la carta` : undefined}
+                  className="w-[50vw] sm:w-[33.333vw] lg:w-[20vw] xl:w-[16.6667vw] shrink-0 aspect-square overflow-hidden relative group border-r border-[#6a6a6a]/40 cursor-pointer block"
+                >
+                  <SafeImage
+                    src={img}
+                    alt={copyIdx === 0 ? dishLabel : ''}
+                    className="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+                    fallbackLabel={dishLabel}
+                  />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#131417]/90 via-[#131417]/40 to-transparent px-3 py-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-left">
+                    <span className="text-[11px] uppercase tracking-widest text-white/95 font-medium block truncate">
+                      {dishLabel}
+                    </span>
+                  </div>
+                </button>
+              );
+            })
           )}
         </div>
       </section>
