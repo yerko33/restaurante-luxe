@@ -11,8 +11,13 @@ import dishBurrataImg from '../assets/images/dish_burrata_artisan_1796504926463.
 import dishRisottoTrufaImg from '../assets/images/dish_risotto_trufa.jpg';
 import dishSalmonGlaseadoImg from '../assets/images/dish_salmon_glaseado.jpg';
 import dishDuckMagretImg from '../assets/images/dish_duck_magret_1796504925184.jpg';
+import dishPulpoBrasaImg from '../assets/images/dish_pulpo_brasa.jpg';
+import dishRavioliLangostaImg from '../assets/images/dish_ravioli_langosta.jpg';
 import dishArtisanDessertImg from '../assets/images/dish_artisan_dessert_1796504925395.jpg';
+import dishMilhojasImg from '../assets/images/dish_milhojas.jpg';
 import dishCraftCocktailImg from '../assets/images/dish_craft_cocktail_1796504925812.jpg';
+import dishMacallan18Img from '../assets/images/dish_macallan_18.jpg';
+import dishLavandaMocktailImg from '../assets/images/dish_lavanda_mocktail.jpg';
 import testimonialElenaImg from '../assets/images/testimonial_elena.jpg';
 
 export const HERO_IMAGE = heroLuxeDiningImg;
@@ -47,7 +52,7 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 34.00,
     description: 'Tentáculos de pulpo español asados al carbón, sobre emulsión de pimentón de la Vera, patatas confitadas y alioli de azafrán.',
     category: 'entradas',
-    image: dishTartareImg,
+    image: dishPulpoBrasaImg,
     glutenFree: true,
     pairing: 'Vino Blanco Albariño Gallego'
   },
@@ -104,7 +109,7 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 48.00,
     description: 'Pasta fresca hecha a mano rellena de carne de langosta salteada al coñac, bañada en bisque sedosa de crustáceos y caviar.',
     category: 'fondos',
-    image: dishBurrataImg,
+    image: dishRavioliLangostaImg,
     pairing: 'Chardonnay Reserva o Rosé Premium'
   },
 
@@ -136,7 +141,7 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 17.00,
     description: 'Hojaldre caramelizado e hiperfino con capas de crema de vainilla de Madagascar, frambuesas frescas y gel de menta.',
     category: 'postres',
-    image: dishArtisanDessertImg,
+    image: dishMilhojasImg,
     pairing: 'Moscato d’Asti Espumoso'
   },
 
@@ -158,7 +163,7 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 36.00,
     description: 'Whisky escocés excepcional añejado en barricas de roble americano y europeo sazonadas con jerez oloroso.',
     category: 'bebidas',
-    image: dishCraftCocktailImg,
+    image: dishMacallan18Img,
     glutenFree: true,
     vegan: true
   },
@@ -168,7 +173,7 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 14.00,
     description: 'Exclusiva infusión fría de lavanda provenzal, zumo de limón amarillo siciliano, almíbar de cardamomo orgánico y agua gasificada de manantial.',
     category: 'bebidas',
-    image: dishCraftCocktailImg,
+    image: dishLavandaMocktailImg,
     dailyMenu: true,
     glutenFree: true,
     vegan: true
